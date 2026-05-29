@@ -1,4 +1,4 @@
-"""DataUpdateCoordinator for Git Watcher."""
+"""DataUpdateCoordinator for GitHub Radar."""
 
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ from .const import DOMAIN, GITHUB_API_BASE, USER_AGENT, DEFAULT_SCAN_INTERVAL
 _LOGGER = logging.getLogger(__name__)
 
 
-class GitWatcherCoordinator(DataUpdateCoordinator):
+class GitHubRadarCoordinator(DataUpdateCoordinator):
     """Fetch GitHub repo data via API."""
 
     def __init__(self, hass: HomeAssistant, repo: str) -> None:
@@ -51,46 +51,45 @@ class GitWatcherCoordinator(DataUpdateCoordinator):
         data: dict = {}
         repo_url = f"{GITHUB_API_BASE}/repos/{self.repo}"
         releases_url = f"{GITHUB_API_BASE}/repos/{self.repo}/releases/latest"
-        compare_url = None
         tag_name = None
 
         async with aiohttp.ClientSession() as session:
-            # Repo info
+            # --- Repo info ---
             async with session.get(repo_url, headers=self._headers) as resp:
                 if resp.status == 200:
                     repo_data = await resp.json()
                     data["name"] = repo_data.get("full_name", self.repo)
-                    data["description"] = repo_data.get("description", "")
                     data["stars"] = repo_data.get("stargazers_count", 0)
                     data["forks"] = repo_data.get("forks_count", 0)
                     data["open_issues"] = repo_data.get("open_issues_count", 0)
                     data["default_branch"] = repo_data.get("default_branch", "main")
-                    data["owner_avatar"] = (
-                        repo_data.get("owner", {}).get("avatar_url", "")
+                    data["pushed_at"] = repo_data.get("pushed_at")
+                    data["language"] = repo_data.get("language")
+                    data["license"] = (
+                        repo_data.get("license", {}).get("spdx_id")
+                        if repo_data.get("license")
+                        else None
                     )
                 else:
-                    # Fallback - repo known to exist from config validation
                     data["name"] = self.repo
 
-            # Latest release
+            # --- Latest release ---
             async with session.get(releases_url, headers=self._headers) as resp:
                 if resp.status == 200:
                     release = await resp.json()
                     tag_name = release.get("tag_name", "?")
                     published = release.get("published_at") or release.get("created_at")
                     data["version"] = tag_name
-                    data["release_date"] = published  # ISO 8601 string
+                    data["release_date"] = published
                     data["release_url"] = release.get("html_url", "")
                     data["prerelease"] = release.get("prerelease", False)
-                    data["release_body"] = (release.get("body") or "")[:500]
                 else:
                     data["version"] = None
                     data["release_date"] = None
                     data["release_url"] = None
                     data["prerelease"] = None
-                    data["release_body"] = None
 
-            # Commits since latest release
+            # --- Commits since latest release ---
             if tag_name:
                 compare_url = (
                     f"{GITHUB_API_BASE}/repos/{self.repo}/compare/{tag_name}...HEAD"
@@ -99,26 +98,23 @@ class GitWatcherCoordinator(DataUpdateCoordinator):
                     if resp.status == 200:
                         compare = await resp.json()
                         data["commits_since"] = compare.get("ahead_by", 0)
-                        data["behind_by"] = compare.get("behind_by", 0)
                     else:
                         data["commits_since"] = None
             else:
                 data["commits_since"] = None
-                data["behind_by"] = None
 
-        # Calculate days since release
+        # --- Days since release (calculated) ---
         if data.get("release_date"):
             try:
                 released = datetime.fromisoformat(data["release_date"])
                 if released.tzinfo is None:
                     released = released.replace(tzinfo=timezone.utc)
                 now = datetime.now(timezone.utc)
-                delta = now - released
-                data["days_since"] = delta.days
+                data["days_since"] = (now - released).days
             except (ValueError, TypeError):
                 data["days_since"] = None
         else:
             data["days_since"] = None
 
-        _LOGGER.debug("Fetched data for %s: %s", self.repo, data)
+        _LOGGER.debug("Fetched data for %s", self.repo)
         return data

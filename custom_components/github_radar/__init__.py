@@ -1,4 +1,4 @@
-"""Git Watcher integration."""
+"""GitHub Radar integration."""
 
 from __future__ import annotations
 
@@ -7,14 +7,14 @@ from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant
 
 from .const import DOMAIN
-from .coordinator import GitWatcherCoordinator
+from .coordinator import GitHubRadarCoordinator
 
 PLATFORMS: list[Platform] = [Platform.SENSOR]
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
-    """Set up Git Watcher from a config entry."""
-    coordinator = GitWatcherCoordinator(hass, entry.data["repository"])
+    """Set up GitHub Radar from a config entry."""
+    coordinator = GitHubRadarCoordinator(hass, entry.data["repository"])
     await coordinator.async_config_entry_first_refresh()
 
     hass.data.setdefault(DOMAIN, {})[entry.entry_id] = coordinator

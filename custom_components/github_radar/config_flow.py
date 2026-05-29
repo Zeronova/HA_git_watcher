@@ -1,4 +1,4 @@
-"""Config flow for Git Watcher integration."""
+"""Config flow for GitHub Radar integration."""
 
 from __future__ import annotations
 
@@ -28,8 +28,8 @@ def parse_repo_url(user_input: str) -> str | None:
     return None
 
 
-class GitWatcherConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
-    """Handle a config flow for Git Watcher."""
+class GitHubRadarConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
+    """Handle a config flow for GitHub Radar."""
 
     VERSION = 1
 
@@ -44,7 +44,6 @@ class GitWatcherConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             if not repo:
                 errors["base"] = "invalid_repo"
             else:
-                # Validate by fetching repo info
                 try:
                     valid = await self._validate_repo(repo)
                     if not valid:
@@ -53,7 +52,6 @@ class GitWatcherConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                     errors["base"] = "cannot_connect"
 
                 if not errors:
-                    # Normalize name: keep as owner/repo
                     entry_title = user_input.get("name", repo)
                     await self.async_set_unique_id(repo)
                     self._abort_if_unique_id_configured()

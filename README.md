@@ -1,4 +1,4 @@
-# Git Watcher
+# GitHub Radar
 
 [![hacs_badge](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://github.com/hacs/integration)
 
@@ -6,25 +6,25 @@ Home Assistant Integration zum Überwachen öffentlicher GitHub-Repositories. Ke
 
 ## Wozu es da ist
 
-Behalte Releases und Aktivität beliebiger öffentlicher GitHub-Repos im Auge – egal ob eigene oder fremde. Ideal um Benachrichtigungen bei neuen Releases zu triggern oder auf dem Dashboard zu sehen, wie aktuell ein Repo ist.
+Behalte Releases, Commits und Aktivität beliebiger öffentlicher GitHub-Repos im Auge – egal ob eigene oder fremde. Ideal um Benachrichtigungen bei neuen Releases zu triggern oder auf dem Dashboard zu sehen, wie aktuell ein Repo ist.
 
 ## Installation
 
 ### HACS (empfohlen)
 
 1. HACS → Integrationen → Drei Punkte → Benutzerdefinierte Repositorys
-2. URL: `https://github.com/Zeronova/HA_git_watcher`
+2. URL: `https://github.com/Zeronova/HA_github_radar`
 3. Kategorie: Integration
-4. HACS → Integrationen → Git Watcher → Herunterladen
+4. HACS → Integrationen → GitHub Radar → Herunterladen
 
 ### Manuell
 
-1. `custom_components/git_watcher/` in dein Home Assistant `custom_components/`-Verzeichnis kopieren
+1. `custom_components/github_radar/` in dein Home Assistant `custom_components/`-Verzeichnis kopieren
 2. Home Assistant neu starten
 
 ## Konfiguration
 
-Einstellungen → Geräte und Dienste → Integration hinzufügen → **Git Watcher**
+Einstellungen → Geräte und Dienste → Integration hinzufügen → **GitHub Radar**
 
 Gib ein Repository im Format `Owner/Repo` oder als vollständige URL ein, z.B.:
 - `HKUDS/nanobot`
@@ -39,12 +39,13 @@ Jedes Repository wird als eigenes Gerät angelegt.
 - **Tage seit Release** – Anzahl Tage seit dem letzten Release
 - **Commits seit Release** – Anzahl neuer Commits seit dem letzten Release-Tag
 - **Sterne** – Anzahl GitHub-Stars (deaktiviert, bei Bedarf einschaltbar)
-- **Release URL** – Link zum Release auf GitHub (deaktiviert)
+- **Letzter Commit** – Zeitstempel des letzten Pushs (default enabled)
+- **Offene Issues** – Anzahl offener Issues (deaktiviert)
 
 ## Datenquelle
 
 Die Integration nutzt die öffentliche GitHub REST API (v3). Es wird kein API-Key benötigt. Das unauthentifizierte Rate-Limit liegt bei 60 Requests pro Stunde – ausreichend für ein paar Repos im 60-Minuten-Intervall.
 
-## Unterstützte Version
+## Voraussetzungen
 
 - **HA 2026.4+** (OptionsFlow.config_entry ist read-only)

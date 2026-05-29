@@ -2,7 +2,7 @@
   "config": {
     "step": {
       "user": {
-        "title": "Git Watcher – Repository hinzufügen",
+        "title": "GitHub Radar – Repository hinzufügen",
         "description": "Gib ein GitHub-Repository ein (Owner/Repo oder vollständige URL).",
         "data": {
           "name": "Repository"
@@ -38,8 +38,11 @@
       "stars": {
         "name": "Sterne"
       },
-      "release_url": {
-        "name": "Release URL"
+      "issues": {
+        "name": "Offene Issues"
+      },
+      "last_commit": {
+        "name": "Letzter Commit"
       }
     }
   }

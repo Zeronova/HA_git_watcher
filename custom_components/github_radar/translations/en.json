@@ -2,7 +2,7 @@
   "config": {
     "step": {
       "user": {
-        "title": "Git Watcher – Add Repository",
+        "title": "GitHub Radar – Add Repository",
         "description": "Enter a GitHub repository (Owner/Repo or full URL).",
         "data": {
           "name": "Repository"
@@ -30,18 +30,19 @@
         "name": "Release Date"
       },
       "days_since": {
-        "name": "Days Since Release",
-        "unit_of_measurement": "d"
+        "name": "Days Since Release"
       },
       "commits_since": {
-        "name": "Commits Since Release",
-        "unit_of_measurement": "Commits"
+        "name": "Commits Since Release"
       },
       "stars": {
         "name": "Stars"
       },
-      "release_url": {
-        "name": "Release URL"
+      "issues": {
+        "name": "Open Issues"
+      },
+      "last_commit": {
+        "name": "Last Commit"
       }
     }
   }
