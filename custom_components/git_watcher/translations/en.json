@@ -1,0 +1,48 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Git Watcher – Add Repository",
+        "description": "Enter a GitHub repository (Owner/Repo or full URL).",
+        "data": {
+          "name": "Repository"
+        },
+        "data_description": {
+          "name": "e.g. HKUDS/nanobot or https://github.com/HKUDS/nanobot"
+        }
+      }
+    },
+    "error": {
+      "invalid_repo": "Invalid format. Use Owner/Repo or a GitHub URL.",
+      "not_found": "Repository not found. Check the name.",
+      "cannot_connect": "Cannot connect to GitHub."
+    },
+    "abort": {
+      "already_configured": "This repository is already configured."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "version": {
+        "name": "Version"
+      },
+      "release_date": {
+        "name": "Release Date"
+      },
+      "days_since": {
+        "name": "Days Since Release",
+        "unit_of_measurement": "d"
+      },
+      "commits_since": {
+        "name": "Commits Since Release",
+        "unit_of_measurement": "Commits"
+      },
+      "stars": {
+        "name": "Stars"
+      },
+      "release_url": {
+        "name": "Release URL"
+      }
+    }
+  }
+}

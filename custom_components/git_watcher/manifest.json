@@ -1,0 +1,12 @@
+{
+  "domain": "git_watcher",
+  "name": "Git Watcher",
+  "codeowners": ["@zeronova"],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/Zeronova/HA_git_watcher",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/Zeronova/HA_git_watcher/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}
